@@ -114,3 +114,42 @@ def extract_questions_from_pages(page_texts: List[str]) -> List[str]:
 이 방식을 사용하면 각 문항으로 나뉘어서 DB에 저장됩니다.
 
 
+## 사용자 요청 벡터화
+```python
+def convert_to_vector(user_prompt : str):
+    vector = embedding_model.embed_query(user_prompt)
+    return vector
+```
+이후 검색 요청이 들어올 경우,  
+요청문 자체를 임베딩 벡터로 변환합니다.
+
+### 유사도 검색
+```python
+def get_similar_questions(db: Session, embedding: list[float], top_k: int = 3):
+    vector_str = "[" + ",".join(map(str, embedding)) + "]"
+    query = text("""
+        SELECT *, vector_memory <-> CAST(:embedding AS vector) AS distance
+        FROM knowledge_base
+        ORDER BY distance ASC
+        LIMIT :top_k;
+    """)
+    result = db.execute(query, {"embedding": vector_str, "top_k": top_k})
+    return result.fetchall()
+```
+그리고 유사도를 기반으로 가장 비슷한 관련성이 있는 문항들만 검색합니다.  
+기본적으로 유사도가 가장 높은 순으로 상위 3개를 검색하도록 합니다.
+
+
+
+## 테스트 결과
+
+### 사용자 요청
+![image](https://github.com/user-attachments/assets/4cf66b5d-ce3e-42e7-a87f-4a05c95805e3)
+
+
+### RAG 기반 검색 결과
+
+![image](https://github.com/user-attachments/assets/ab8cd691-5921-4523-b9cb-dc48389619ae)  
+현재 3개를 추출하도록 했으며,  
+RAG 기반으로 이렇게 3가지의 문제가 검색되었습니다.
+
