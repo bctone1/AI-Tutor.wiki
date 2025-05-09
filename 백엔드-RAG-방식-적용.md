@@ -24,44 +24,30 @@ AI Tutor의 RAG 기반 검색 기능은 다음과 같이 동작합니다.
 
 
 
-## 파일 업로드
+## DB 구조
 
-### 파일 업로드 코드
 ```python
-from fastapi import APIRouter, File, UploadFile
-from core.config import UPLOAD_DIR
-from crud.exam import *
-from langchain_service.document_loader.file_loader import load_document
-from langchain_service.document_loader.extract_question import extract_questions_from_pages
-import os
-from database.session import get_db
-from fastapi import Depends
+class Exam(Base):
+    __tablename__ = "exam_table"
 
-exam_router = APIRouter()
+    id = Column(Integer, primary_key = True, autoincrement = True)
+    department = Column(String(50))
+    file_name = Column(String(50))
+    subject = Column(String(50))
+    knowledge_bases = relationship('KnowledgeBase', back_populates='exam', cascade="all, delete-orphan")
 
-@exam_router.post("/upload/")
-async def upload_file(file: UploadFile = File(...), db: Session = Depends(get_db)):
-    file_location = os.path.join(UPLOAD_DIR, file.filename)
 
-    with open(file_location, "wb") as f:
-        contents = await file.read()
-        f.write(contents)
+class KnowledgeBase(Base):
+    __tablename__ = "knowledge_base"
 
-    try:
-        documents = load_document(file_location)
-    except ValueError as e:
-        return {"error": str(e)}
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    exam_id = Column(Integer, ForeignKey("exam_table.id"))
+    question_number = Column(Integer)
+    question = Column(Text)
+    vector_memory = Column(Vector(1536))
 
-    page_texts = [doc.page_content for doc in documents]
-    questions = extract_questions_from_pages(page_texts)
-    exam_data = add_exam_data(db = db, department="물리치료학과", file_name = file.filename, subject="물리치료사 국가시험")
-    for i, q in enumerate(questions, start=1):
-        print(f"[문항 {i}]\n{q}\n{'-' * 40}")
-        update_knowledgebase(db = db, exam_id = exam_data, question_number=i, question = q)
-
-    return {
-        "filename": file.filename,
-        "question_count": len(questions),
-        "questions_preview": questions[:]
-    }
+    exam = relationship("Exam", back_populates="knowledge_bases")
 ```
+테이블을 크게 '시험지에 대한 정보'만 담는 테이블과,  
+각 시험지 내의 문항과 그에 대한 벡터 메모리를 가진 테이블로 분리합니다.
+
