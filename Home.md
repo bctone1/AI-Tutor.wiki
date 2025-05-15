@@ -1,17 +1,28 @@
 # UI구성
 ## 로그인
-![1](https://github.com/user-attachments/assets/6e606169-f4ee-4d69-adbb-f1fc5186f5dd)
+![로그인](https://github.com/user-attachments/assets/31a31571-3d93-4bfa-b565-9c6c6cc0409b)
+
 ## 회원가입
-![2](https://github.com/user-attachments/assets/e054787c-f637-4125-998b-7d5f0e83ba4a)
+![회원가입](https://github.com/user-attachments/assets/d0db94af-d78a-4a16-ae55-055a30d09e16)
+
 ## 레벨 테스트
-![3](https://github.com/user-attachments/assets/463cdf7d-7b96-47f9-81ec-1eb7dd00669e)
+![레벨테스트](https://github.com/user-attachments/assets/cb2c95be-c279-425a-a071-f5bf9654715f)
+
 ## 대시보드
-![1](https://github.com/user-attachments/assets/f995d501-4d38-4a02-b57b-9fe558ba9d17)
+![대시보드(사용자)](https://github.com/user-attachments/assets/07e10288-5446-4466-9848-3118f33bdc98)
+
 ## 학습하기
-![2](https://github.com/user-attachments/assets/9f341f61-1a33-47a8-b989-114fad3963fa)
+![학습하기](https://github.com/user-attachments/assets/c8a71320-90c2-4464-b097-4af349e7db60)
+
+## 프로필 (소셜)
+![프로필 (소셜)](https://github.com/user-attachments/assets/2e248e8b-906b-4b60-a2c4-c9329ed211e5)
+
+## 프로필 (정보입력 완료)
+![프로필(정보입력 후)](https://github.com/user-attachments/assets/9ed5645e-bf7b-4b91-91e7-1eb798d6564f)
 
 ## 대시보드(교수)
-![3](https://github.com/user-attachments/assets/78de6970-5fc7-4e44-81fe-be0674d284a6)
+![대시보드(교수)](https://github.com/user-attachments/assets/68c9c672-16ed-4c26-9d06-dd1731b6fbb3)
 
 ## 데이터 추가
-![4](https://github.com/user-attachments/assets/fa0a3805-d585-4730-a7e1-d36430afd40a)
+![데이터 인서트](https://github.com/user-attachments/assets/a39a5f1e-e06c-4873-9ab3-ec36b1c0afeb)
+
