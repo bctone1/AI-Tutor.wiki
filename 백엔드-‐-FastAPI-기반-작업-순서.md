@@ -143,7 +143,7 @@ def user_login(db: Session, email: str, pw: str):
 
 ## 엔드포인트
 
-### 예시 코드
+### 코드 작성
 
 ```python
 
@@ -172,3 +172,18 @@ async def login_endpoint(request: LoginRequest, db : Session = Depends(get_db)):
     else:
         return JSONResponse(content={'message': '정보가 없습니다.'}, status_code=400)
 ```
+
+
+### API 테스트
+**http://localhost:5000/docs**
+웹 브라우저에서 해당 주소를 입력합니다.  
+docs는 FastAPI에서 제공하는 Swagger와 같은 기능입니다.  
+
+![image](https://github.com/user-attachments/assets/7ec998f3-39da-4a19-b250-d8aea9bb83c8)  
+
+Try it out 버튼을 통해 테스트가 가능합니다.  
+
+![image](https://github.com/user-attachments/assets/34832386-4b4b-4cd7-bcd0-d5228aefacab)
+
+테스트로 입력할 값들을 채우고,  
+Excute 버튼을 누르면 Docs에서 직접 실행 결과를 미리 확인할 수 있습니다.  
