@@ -176,6 +176,7 @@ async def login_endpoint(request: LoginRequest, db : Session = Depends(get_db)):
 
 ### API 테스트
 **http://localhost:5000/docs**
+
 웹 브라우저에서 해당 주소를 입력합니다.  
 docs는 FastAPI에서 제공하는 Swagger와 같은 기능입니다.  
 
